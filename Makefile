@@ -334,8 +334,8 @@ g: git
 	fi
 	@echo "$(GREEN)✓ Git設定完了$(NC)"
 
-claude: ## Claude Codeをインストールし設定を適用
 c: claude
+claude: ## Claude Codeをインストールし設定を適用
 	@echo "$(BLUE)Claude Codeをインストール中...$(NC)"
 	@if command -v claude &> /dev/null; then \
 		echo "  $(GREEN)✓$(NC) Claude Codeは既にインストール済み ($$(claude --version 2>/dev/null || echo 'version unknown'))"; \
@@ -356,6 +356,7 @@ c: claude
 	@echo "$(BLUE)Claude Code設定を適用中...$(NC)"
 	@mkdir -p $(HOME_DIR)/.claude/hooks
 	@mkdir -p $(HOME_DIR)/.claude/commands
+	@mkdir -p $(HOME_DIR)/.claude/skills
 	@# settings.jsonをコピー
 	@if [ -f "$(DOTFILES_DIR)/.claude/settings.json" ]; then \
 		cp "$(DOTFILES_DIR)/.claude/settings.json" "$(HOME_DIR)/.claude/settings.json"; \
@@ -377,6 +378,13 @@ c: claude
 		echo "  $(GREEN)✓ commands/:$(NC) コピー完了"; \
 	else \
 		echo "  $(YELLOW)⚠ commands/:$(NC) ソースディレクトリが見つかりません（スキップ）"; \
+	fi
+	@# skills/をコピー（コピー先にある他のスキルは残す）
+	@if [ -d "$(DOTFILES_DIR)/.claude/skills" ]; then \
+		cp -r "$(DOTFILES_DIR)/.claude/skills/"* "$(HOME_DIR)/.claude/skills/"; \
+		echo "  $(GREEN)✓ skills/:$(NC) コピー完了"; \
+	else \
+		echo "  $(YELLOW)⚠ skills/:$(NC) ソースディレクトリが見つかりません（スキップ）"; \
 	fi
 	@# Langfuse トレース設定
 	@echo "$(BLUE)Langfuse トレース設定を適用中...$(NC)"
