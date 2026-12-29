@@ -61,8 +61,8 @@ install: deps backup links git tmux claude superclaude uv mkcert ## 全てをイ
 	@echo "  3. Neovimを起動してプラグインをインストール: nvim"
 	@echo "  4. Claude Codeを再起動してSuperClaudeコマンドを使用: claude"
 
-deps: ## 依存パッケージをインストール
 d: deps
+deps: ## 依存パッケージをインストール
 	@echo "$(BLUE)必要なパッケージをインストール中...$(NC)"
 	@if command -v brew &> /dev/null; then \
 		echo "$(YELLOW)Homebrewを使用してインストール...$(NC)"; \
@@ -251,8 +251,8 @@ backup: ## 既存の設定をバックアップ
 	fi
 	@echo "$(GREEN)✓ バックアップ完了:$(NC) $(BACKUP_DIR)"
 
-links: ## シンボリックリンクを作成
 l: links
+links: ## シンボリックリンクを作成
 	@echo "$(BLUE)シンボリックリンクを作成中...$(NC)"
 	@for file in $(DOTFILES); do \
 		if [ -e "$(HOME_DIR)/$$file" ] && [ ! -L "$(HOME_DIR)/$$file" ]; then \
@@ -283,8 +283,8 @@ l: links
 	done
 	@echo "$(GREEN)✓ リンク作成完了$(NC)"
 
-git: ## Git設定を適用
 g: git
+git: ## Git設定を適用
 	@echo "$(BLUE)Git設定を適用中...$(NC)"
 	@# .gitconfigがなければテンプレートからコピー
 	@if [ ! -f "$(HOME_DIR)/.gitconfig" ]; then \
@@ -400,8 +400,8 @@ claude: ## Claude Codeをインストールし設定を適用
 	fi
 	@echo "$(GREEN)✓ Claude Code設定完了$(NC)"
 
-tmux: ## tmuxプラグインマネージャー(tpm)をインストール
 t: tmux
+tmux: ## tmuxプラグインマネージャー(tpm)をインストール
 	@if [ ! -d "$(HOME_DIR)/.tmux/plugins/tpm" ]; then \
 		echo "$(BLUE)tmuxプラグインマネージャー(tpm)をインストール中...$(NC)"; \
 		git clone https://github.com/tmux-plugins/tpm "$(HOME_DIR)/.tmux/plugins/tpm"; \
@@ -410,8 +410,8 @@ t: tmux
 	fi
 	@echo "$(GREEN)✓ tpmのインストール完了$(NC)"
 
-superclaude: ## SuperClaude Frameworkをインストール
 sc: superclaude
+superclaude: ## SuperClaude Frameworkをインストール
 	@echo "$(BLUE)SuperClaude Frameworkをインストール中...$(NC)"
 	@if ! command -v pipx &> /dev/null; then \
 		echo "$(RED)✗ pipxが見つかりません$(NC)"; \
@@ -433,8 +433,8 @@ sc: superclaude
 	fi
 	@echo "$(GREEN)✓ SuperClaudeのインストール完了$(NC)"
 
-ollama: ## Ollama (ローカルLLM) をインストールして設定
 ol: ollama
+ollama: ## Ollama (ローカルLLM) をインストールして設定
 	@echo "$(BLUE)Ollamaをインストール中...$(NC)"
 	@if command -v ollama &> /dev/null; then \
 		echo "$(YELLOW)スキップ:$(NC) Ollamaは既にインストール済みです"; \
