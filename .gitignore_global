@@ -72,10 +72,11 @@ PLAN.md
 # .claude/配下は基本的に無視
 .claude/*
 
-# ただし設定、hooks、commandsは追跡する
+# ただし設定、hooks、commands、skillsは追跡する
 !.claude/settings.json
 !.claude/hooks/
 !.claude/commands/
+!.claude/skills/
 
 # ========== その他 ==========
 # Temporary files
