@@ -136,6 +136,18 @@ Rust製を中心としたモダンなCLIツールが含まれています：
   - Vi copy-mode - Viスタイルのキーバインド
   - 番号付けを1から開始（キーボード操作が容易）
 
+### Claude Code
+
+- 設定とhooks（通知、Langfuseトレース）
+- 自作スキル
+
+| スキル           | 説明                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `/dev-loop`      | タスクの選択からworktreeでの実装、検証、PRのマージまでを、確認を取らずに1サイクル進める |
+| `/project-setup` | 空のリポジトリに、初期コミット、`private_docs/`、CI、コードの骨組みなどを用意する       |
+
+`/loop /dev-loop` で、着手できるタスクが無くなるまで繰り返します。詳細は [.claude/skills/](.claude/skills/) を参照してください。
+
 ### iTerm2
 
 - **設定ディレクトリ**: [.config/iterm2/](./.config/iterm2/)
@@ -242,7 +254,7 @@ iTerm2の設定は `~/dotfiles/.config/iterm2/` から自動的に読み込ま�
 | `make install-links`       | シンボリックリンクのみを作成                                                                            |
 | `make install-git`         | Git 設定のみを適用                                                                                      |
 | `make install-tmux`        | tmux プラグインマネージャー(tpm)をインストール                                                          |
-| `make install-claude`      | Claude Code 設定（hooks, notifications）を適用                                                          |
+| `make claude`              | Claude Code 設定（hooks, notifications, skills）を適用                                                  |
 | `make install-superclaude` | SuperClaude Framework をインストール                                                                    |
 | `make install-ollama`      | Ollama (ローカル LLM)をインストール                                                                     |
 | `make install-uv`          | uv (Python パッケージマネージャー)をインストール                                                        |
@@ -257,6 +269,10 @@ iTerm2の設定は `~/dotfiles/.config/iterm2/` から自動的に読み込ま�
 
 ```
 dotfiles/
+├── .claude/               # Claude Code設定
+│   ├── settings.json      # 権限・hooksなどの設定
+│   ├── hooks/             # 通知・トレース用スクリプト
+│   └── skills/            # 自作スキル
 ├── .config/
 │   ├── nvim/              # Neovim設定
 │   │   ├── init.lua       # エントリーポイント
