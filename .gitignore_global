@@ -68,6 +68,7 @@ build/
 CLAUDE.local.md
 PLAN.md
 .claudeignore
+private_docs
 
 # .claude/配下は基本的に無視
 .claude/*
